@@ -604,3 +604,59 @@ remains denied to ordinary client roles.
 
 The wrapper returns the result of the trusted resolver; it does not
 reimplement membership selection.
+
+---
+
+<!-- ERP_LOGIN_AUTH_PERSISTED_EXECUTION_ACTOR_CANONICAL_V1 -->
+
+## Persisted Execution Actor Security Rules
+
+Persisted actor attribution MUST preserve the distinction between Human and
+Service actors.
+
+A single ambiguous UUID MUST NOT act as authority for both:
+
+- `security.login_account`
+- `security.service_identity`
+
+The actor discriminator and authority-specific identifiers are mandatory for
+new persisted execution attribution.
+
+### Integrity rules
+
+For each persisted actor group `<P>`, enforcement MUST reject:
+
+- unsupported actor type
+- HUMAN with NULL Login Account
+- HUMAN with Service Identity
+- HUMAN with requested-by duplication
+- SERVICE with Login Account actor
+- SERVICE with NULL Service Identity
+
+A requested-by Login Account is valid only for `SERVICE`.
+
+Foreign-key existence does not grant authorization.
+
+Authorization is resolved at execution time; attribution is persisted after
+trusted actor resolution.
+
+### Historical safety
+
+Disabling, suspending, deprecating, or retiring an actor does not erase
+historical attribution.
+
+Hard deletion rules for Login Account and Service Identity remain unchanged.
+
+### Legacy safety
+
+The following are prohibited:
+
+- automatic `core.app_user` to `security.login_account` FK repoint for fields
+  classified as Execution Actor
+- interpreting provider `auth.uid()` as ERP Login Account ID
+- interpreting `service_role` as Service Identity
+- converting a business owner/requester/employee field to Execution Actor
+  solely from its column name
+- adding a central polymorphic `security.execution_actor` authority table
+
+Existing service-role bypass policies are not proof of actor identity.

@@ -2231,3 +2231,125 @@ role_definition
 → service_identity.
 
 They do not themselves define authorization semantics.
+
+---
+
+<!-- ERP_LOGIN_AUTH_PERSISTED_EXECUTION_ACTOR_CANONICAL_V1 -->
+
+## Persisted Execution Actor Attribution
+
+Persisted Execution Actor Attribution is the canonical durable representation
+of trusted runtime `execution_actor_context` when a business, audit,
+operation, generated artifact, or execution record must preserve the identity
+of the actor that actually performed the operation.
+
+It does not create a new actor authority.
+
+The canonical authorities remain:
+
+- Human actor authority: `security.login_account`
+- Service actor authority: `security.service_identity`
+- Runtime actor context: derived trusted `execution_actor_context`
+
+Physical tables `security.execution_actor` and
+`security.execution_actor_context` are prohibited.
+
+### Embedded persisted actor group
+
+For semantic stem `<P>`, the logical group is:
+
+- `<P>_actor_type text NOT NULL`
+- `<P>_login_account_id uuid NULL`
+- `<P>_service_identity_id uuid NULL`
+- `<P>_requested_by_login_account_id uuid NULL`
+
+Allowed `<P>_actor_type` values:
+
+- `HUMAN`
+- `SERVICE`
+
+For `HUMAN`:
+
+- `<P>_login_account_id` is NOT NULL
+- `<P>_service_identity_id` is NULL
+- `<P>_requested_by_login_account_id` is NULL
+
+For `SERVICE`:
+
+- `<P>_login_account_id` is NULL
+- `<P>_service_identity_id` is NOT NULL
+- `<P>_requested_by_login_account_id` MAY be NULL
+
+For a human-initiated Service execution,
+`<P>_requested_by_login_account_id` preserves the initiating human Login
+Account.
+
+For an autonomous Service execution,
+`<P>_requested_by_login_account_id` is NULL.
+
+The persisted group is historical provenance.
+Later account or service lifecycle changes MUST NOT rewrite that attribution.
+
+### Foreign-key authorities
+
+- `<P>_login_account_id`
+  references `security.login_account(login_account_id)`
+- `<P>_service_identity_id`
+  references `security.service_identity(service_identity_id)`
+- `<P>_requested_by_login_account_id`
+  references `security.login_account(login_account_id)`
+
+All Persisted Execution Actor foreign keys use:
+
+- `ON UPDATE NO ACTION`
+- `ON DELETE NO ACTION`
+- `NOT DEFERRABLE INITIALLY IMMEDIATE`
+
+### Runtime-to-persistence mapping
+
+For `actor_type=HUMAN`:
+
+- runtime Login Account -> `<P>_login_account_id`
+- Service Identity -> NULL
+- requested-by Login Account -> NULL
+
+For `actor_type=SERVICE`:
+
+- runtime Login Account actor -> NULL
+- runtime Service Identity -> `<P>_service_identity_id`
+- initiating human when present
+  -> `<P>_requested_by_login_account_id`
+
+Caller-supplied arbitrary actor identifiers are not trusted actor context.
+
+### Business-subject separation
+
+The following concepts are not automatically Execution Actor Attribution:
+
+- owner
+- requester
+- approver
+- employee
+- person
+- assignee
+- responsible person
+
+A business-subject field may reference Human Resources, Person, Login Account,
+or another domain authority according to that domain's canonical semantics.
+
+A legacy UUID field MUST NOT be mechanically repointed to
+`security.login_account` merely because it historically referenced
+`core.app_user`.
+
+### Legacy adoption rule
+
+Legacy generic actor UUID columns use `ADDITIVE_COMPATIBILITY_FIRST`.
+
+During initial adoption:
+
+- the typed actor group is additive
+- legacy actor columns are retained
+- legacy actor foreign keys are not mechanically repointed
+- populated legacy data requires explicit migration review
+- zero-row evidence permits a no-data path only after apply-time revalidation
+- legacy column removal is outside the initial Login/Auth implementation phase

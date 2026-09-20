@@ -517,3 +517,68 @@ All current-identity/current-session/current-company resolvers fail closed.
 Missing, malformed, inactive, expired, stale, or unauthorized context
 returns no trusted authorization context rather than selecting a fallback
 Company or principal.
+
+---
+
+<!-- ERP_LOGIN_AUTH_PERSISTED_EXECUTION_ACTOR_CANONICAL_V1 -->
+
+## Persisted Execution Actor Integration Contract
+
+A protected write that records execution provenance MUST first resolve trusted
+`execution_actor_context`.
+
+The runtime context is then mapped to the persisted actor group defined by the
+Login/Auth canonical model.
+
+### HUMAN execution
+
+For Human execution:
+
+- actor type = `HUMAN`
+- actor Login Account = resolved current Login Account
+- actor Service Identity = NULL
+- requested-by Login Account = NULL
+
+Provider UID is not persisted as ERP actor authority.
+
+### SERVICE execution
+
+For Service execution:
+
+- actor type = `SERVICE`
+- actor Service Identity = resolved trusted Service Identity
+- actor Login Account = NULL
+- requested-by Login Account contains the initiating human only when the
+  operation was human initiated
+
+Autonomous Service execution MAY have no requested-by human.
+
+Database `service_role` membership does not identify a Service Identity and
+MUST NOT be persisted as actor identity.
+
+### Human-only identity fields
+
+A field classified as Human Identity or Requested By Human is not converted to
+the four-column Execution Actor group unless canonical semantics explicitly
+change.
+
+Human-only Login/Auth identity references use
+`security.login_account(login_account_id)`.
+
+### RLS compatibility contract
+
+A legacy RLS predicate using `auth.uid()` MUST be semantically classified
+before cutover.
+
+Human Identity predicates resolve through ERP Login Account authority.
+
+Execution Actor predicates for Human interactive access compare the persisted
+Human actor reference against the trusted current Login Account.
+
+Service execution authorization uses the trusted Service Identity
+authorization path.
+
+A Service Identity MUST NOT be inferred merely from `service_role`.
+
+The unresolved physical Service credential store remains independent from
+Persisted Execution Actor storage.

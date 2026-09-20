@@ -936,3 +936,200 @@ Those two invariants are physically enforced by:
 
 Other cross-row Role Assignment validation remains trigger-enforced as
 already defined.
+
+---
+
+<!-- ERP_LOGIN_AUTH_PERSISTED_EXECUTION_ACTOR_CANONICAL_V1 -->
+
+## Persisted Execution Actor Physical Design
+
+No seventeenth Login/Auth authority table is introduced.
+
+The exact Login/Auth Security authority table count remains unchanged.
+
+`execution_actor_context` remains derived runtime context.
+
+### Physical column template
+
+For semantic execution-actor stem `<P>`:
+
+    <P>_actor_type text NOT NULL
+    <P>_login_account_id uuid NULL
+    <P>_service_identity_id uuid NULL
+    <P>_requested_by_login_account_id uuid NULL
+
+The actor-type domain is logically:
+
+    CHECK (<P>_actor_type IN ('HUMAN','SERVICE'))
+
+The actor-shape CHECK is logically:
+
+    CHECK (
+      (
+        <P>_actor_type = 'HUMAN'
+        AND <P>_login_account_id IS NOT NULL
+        AND <P>_service_identity_id IS NULL
+        AND <P>_requested_by_login_account_id IS NULL
+      )
+      OR
+      (
+        <P>_actor_type = 'SERVICE'
+        AND <P>_login_account_id IS NULL
+        AND <P>_service_identity_id IS NOT NULL
+      )
+    )
+
+The SERVICE branch intentionally allows
+`<P>_requested_by_login_account_id` to be NULL.
+
+### Physical FK template
+
+`<P>_login_account_id`:
+
+    REFERENCES security.login_account(login_account_id)
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT DEFERRABLE INITIALLY IMMEDIATE
+
+`<P>_service_identity_id`:
+
+    REFERENCES security.service_identity(service_identity_id)
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT DEFERRABLE INITIALLY IMMEDIATE
+
+`<P>_requested_by_login_account_id`:
+
+    REFERENCES security.login_account(login_account_id)
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT DEFERRABLE INITIALLY IMMEDIATE
+
+Constraint physical names are deterministic:
+
+- `ck_<table>__<P>_actor_type`
+- `ck_<table>__<P>_actor_shape`
+- `fk_<table>__<P>_login_account`
+- `fk_<table>__<P>_service_identity`
+- `fk_<table>__<P>_requested_by_login`
+
+If PostgreSQL identifier length requires abbreviation, the exact shortened name
+MUST be registered before implementation.
+
+### Classified Execution Actor fields
+
+The following legacy fields are classified as Execution Actor provenance:
+
+- `audit.exec_audit_event.created_by`
+- `media.asset.created_by`
+- `media.asset_link.created_by`
+- `ops.document_file.generated_by`
+- `ops.document_send_history.created_by`
+- `system.db_session.started_by`
+- `system.db_session.ended_by`
+- `system.exec_run_request.picked_by`
+- `system.operation_log.operated_by`
+- `core.journal_entries.created_by`
+- `core.status_history.changed_by`
+- `purchase.purchase_order_header.created_by`
+- `sales.billing_header.created_by`
+- `sales.order_header.created_by`
+- `sales.return_header.created_by`
+- `sales.sales_quotation.created_by`
+- `sales.shipping_header.created_by`
+
+For an existing field `<legacy_column>`, the initial persisted actor stem is the
+exact legacy column name.
+
+Example for `created_by`:
+
+    created_by_actor_type
+    created_by_login_account_id
+    created_by_service_identity_id
+    created_by_requested_by_login_account_id
+
+The original legacy `created_by` column remains during initial additive
+adoption.
+
+### Human-only and Requested By Human fields
+
+These are not Persisted Execution Actor groups:
+
+- `approval.approver.user_id`
+  -> Human Identity
+  -> target `security.login_account`
+- `system.ai_task.requested_by`
+  -> Requested By Human
+- `system.exec_run_request.requested_by`
+  -> Requested By Human
+- `system.exec_command.created_by`
+  -> Human Identity
+- `core.company_users.user_id`
+  -> Human Identity
+- `core.login_history.user_id`
+  -> Human Identity
+- `core.user_permissions.user_id`
+  -> Human Identity
+- `hr.leave_request.approved_by`
+  -> Human Identity
+
+### Explicitly unresolved business semantics
+
+The following are not automatically migrated by Login/Auth:
+
+- `compliance.audit_action.owner_id`
+  -> `BUSINESS_RESPONSIBILITY_SEMANTIC_REVIEW_REQUIRED`
+- `purchase.purchase_requisition.requester_id`
+  -> `BUSINESS_REQUESTER_SEMANTIC_REVIEW_REQUIRED`
+
+Their current `core.app_user` FKs are legacy implementation evidence, not
+canonical authority decisions.
+
+### Direct auth.uid policy remediation classification
+
+Human Identity:
+
+- `audit.approval_log.p_al_insert_approver`
+- `audit.approval_request.p_ar_update_approver`
+- `system.exec_command.p_exec_command_owner`
+
+Requested By Human:
+
+- `system.ai_task.p_ai_task_owner`
+
+Execution Actor:
+
+- `audit.exec_audit_event.p_audit_exec_audit_event_owner`
+- `media.asset.p_media_asset_owner`
+- `media.asset_link.p_media_asset_link_owner`
+- `ops.document_file.p_ops_document_file_user`
+- `ops.document_send_history.p_ops_send_history_user`
+- `system.db_session.p_db_session_owner`
+- `system.operation_log.p_operation_log_owner`
+
+Mixed:
+
+- `system.exec_run_request.p_exec_run_request_owner`
+  - `requested_by` = Requested By Human
+  - `picked_by` = Execution Actor
+
+No direct `auth.uid()` policy is classified as Provider Subject authority.
+
+The mixed policy MUST be rewritten by semantic branch, not textual
+replacement.
+
+### Initial adoption ordering
+
+Persisted actor adoption is additive:
+
+1. add typed actor groups
+2. add exact CHECK constraints and authority FKs
+3. adapt trusted write paths
+4. remediate Human direct-UID predicates
+5. remediate Execution Actor predicates
+6. verify Service actor attribution independently
+7. retain legacy columns through initial acceptance
+8. remove legacy columns only under later explicit canonical change
+
+No initial actor migration may drop or mechanically repoint an existing legacy
+actor column.

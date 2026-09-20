@@ -365,3 +365,57 @@ After this canonical change is accepted and pushed:
 
 P1 Procurement Quantity remains HOLD until Login/Auth implementation
 acceptance.
+
+---
+
+<!-- ERP_LOGIN_AUTH_PERSISTED_EXECUTION_ACTOR_CANONICAL_V1 -->
+
+## Persisted Execution Actor Implementation Gate
+
+Persisted Execution Actor adoption is required for Login/Auth implementation
+acceptance where a field is classified as Execution Actor.
+
+The implementation bundle MUST prove:
+
+1. no `security.execution_actor` table was introduced
+2. runtime `execution_actor_context` remains derived
+3. adopted execution actors use typed embedded actor groups
+4. HUMAN and SERVICE actor shapes are mutually exclusive
+5. Human actor references target `security.login_account`
+6. Service actor references target `security.service_identity`
+7. requested-by human references target `security.login_account`
+8. actor FKs use `ON UPDATE NO ACTION` and `ON DELETE NO ACTION`
+9. legacy actor columns remain during initial additive adoption
+10. direct `auth.uid()` policies are remediated by semantic classification
+11. `service_role` is never accepted as Service Identity
+12. business owner/requester fields marked review-required remain untouched
+    until domain semantics are resolved
+
+### Apply-time zero-row precondition
+
+The observed review baseline contained zero rows in the 14 legacy
+`core.app_user` actor-FK source tables.
+
+That observation is not a permanent assumption.
+
+Immediately before any no-data actor migration path, implementation MUST
+recheck affected source tables.
+
+If any affected legacy source contains data:
+
+- automatic migration stops
+- no destructive conversion occurs
+- a data-preserving migration plan requires explicit review and GO
+
+### Remaining semantic gates
+
+These remain separate review gates:
+
+- `compliance.audit_action.owner_id`
+- `purchase.purchase_requisition.requester_id`
+
+The physical Service credential store remains the existing intentional
+Login/Auth unresolved gate.
+
+P1 Procurement Quantity remains on HOLD until Login/Auth implementation
+acceptance.
