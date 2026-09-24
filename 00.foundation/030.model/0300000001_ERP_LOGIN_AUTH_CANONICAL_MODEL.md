@@ -2509,3 +2509,184 @@ overwrite, merge, promotion, or reinterpretation is prohibited.
 
 The implementation must stop and require explicit review.
 
+
+<!-- ERP_LOGIN_AUTH_ACTOR_PRESENCE_AND_RESERVED_SEED_EXACTNESS_V1 -->
+
+# ERP Login/Auth Actor Presence and Reserved Seed Exactness V1
+
+This extension closes two physical exactness points discovered during formal
+Login/Auth SQL compilation:
+
+1. persisted Execution Actor provenance can be event-optional for lifecycle
+   events that have not yet occurred;
+2. the three common canonical bootstrap roles are reserved rows and therefore
+   seed `is_reserved = true`.
+
+This extension does not introduce a new authority table, does not alter the
+17-field Execution Actor classification, and does not change any existing
+unresolved business-semantic gate.
+
+## Persisted Execution Actor presence modes
+
+The canonical Execution Actor field count remains exactly 17.
+
+The default presence mode is `REQUIRED`.
+
+Fifteen classified Execution Actor groups are REQUIRED and continue to use:
+
+- `<P>_actor_type text NOT NULL`
+- `<P>_login_account_id uuid NULL`
+- `<P>_service_identity_id uuid NULL`
+- `<P>_requested_by_login_account_id uuid NULL`
+
+with the already-defined HUMAN/SERVICE actor-shape rules.
+
+Exactly two Execution Actor groups use `OPTIONAL_EVENT` presence:
+
+- `system.db_session.ended_by`
+- `system.exec_run_request.picked_by`
+
+These two fields represent lifecycle events that legitimately do not yet
+exist on an open Session or an unpicked execution request.
+
+### system.db_session.ended_by
+
+Presence authority is `system.db_session.ended_at`.
+
+Before the end event exists:
+
+- `ended_at IS NULL`
+- `ended_by_actor_type IS NULL`
+- `ended_by_login_account_id IS NULL`
+- `ended_by_service_identity_id IS NULL`
+- `ended_by_requested_by_login_account_id IS NULL`
+
+After the end event exists:
+
+- `ended_at IS NOT NULL`
+- `ended_by_actor_type` is NOT NULL
+- the complete `ended_by` actor group satisfies the canonical HUMAN or
+  SERVICE actor shape.
+
+Therefore `ended_by_actor_type` is physically nullable, but only while the
+end event is absent.
+
+The end timestamp and typed end-actor attribution are one logical write
+transition and must be persisted atomically.
+
+### system.exec_run_request.picked_by
+
+Presence authority is `system.exec_run_request.picked_at`.
+
+Before the pick event exists:
+
+- `picked_at IS NULL`
+- `picked_by_actor_type IS NULL`
+- `picked_by_login_account_id IS NULL`
+- `picked_by_service_identity_id IS NULL`
+- `picked_by_requested_by_login_account_id IS NULL`
+
+After the pick event exists:
+
+- `picked_at IS NOT NULL`
+- `picked_by_actor_type` is NOT NULL
+- the complete `picked_by` actor group satisfies the canonical HUMAN or
+  SERVICE actor shape.
+
+Therefore `picked_by_actor_type` is physically nullable, but only while the
+pick event is absent.
+
+The pick timestamp and typed pick-actor attribution are one logical write
+transition and must be persisted atomically.
+
+### OPTIONAL_EVENT actor CHECK semantics
+
+For an OPTIONAL_EVENT stem `<P>` with event timestamp `<E>`, the actor-type
+domain is:
+
+    CHECK (
+      <P>_actor_type IS NULL
+      OR <P>_actor_type IN ('HUMAN','SERVICE')
+    )
+
+The actor-shape/presence rule is logically:
+
+    CHECK (
+      (
+        <E> IS NULL
+        AND <P>_actor_type IS NULL
+        AND <P>_login_account_id IS NULL
+        AND <P>_service_identity_id IS NULL
+        AND <P>_requested_by_login_account_id IS NULL
+      )
+      OR
+      (
+        <E> IS NOT NULL
+        AND
+        (
+          (
+            <P>_actor_type = 'HUMAN'
+            AND <P>_login_account_id IS NOT NULL
+            AND <P>_service_identity_id IS NULL
+            AND <P>_requested_by_login_account_id IS NULL
+          )
+          OR
+          (
+            <P>_actor_type = 'SERVICE'
+            AND <P>_login_account_id IS NULL
+            AND <P>_service_identity_id IS NOT NULL
+          )
+        )
+      )
+    )
+
+The SERVICE branch continues to allow
+`<P>_requested_by_login_account_id IS NULL`.
+
+The existing deterministic actor CHECK names remain unchanged:
+
+- `ck_db_session__ended_by_actor_type`
+- `ck_db_session__ended_by_actor_shape`
+- `ck_exec_run_request__picked_by_actor_type`
+- `ck_exec_run_request__picked_by_actor_shape`
+
+The existing actor FK authority, referential action, deferrability,
+legacy-retention, and zero-row recheck rules are unchanged.
+
+## Reserved bootstrap role exactness
+
+The three Foundation common built-in bootstrap role rows are canonical
+reserved role definitions.
+
+Their exact `is_reserved` values are:
+
+| role_code | is_reserved |
+|---|---|
+| COMPANY_SYSTEM_ADMIN | true |
+| COMPANY_ADMIN | true |
+| COMPANY_STAFF | true |
+
+Therefore the exact bootstrap role rows are:
+
+| role_code | role_name | scope_type | role_category | module_code | role_origin | owner_company_id | status | is_reserved |
+|---|---|---|---|---|---|---|---|---|
+| COMPANY_SYSTEM_ADMIN | COMPANY_SYSTEM_ADMIN | company | administrative | NULL | SYSTEM_BUILTIN | NULL | ACTIVE | true |
+| COMPANY_ADMIN | COMPANY_ADMIN | company | administrative | NULL | SYSTEM_BUILTIN | NULL | ACTIVE | true |
+| COMPANY_STAFF | COMPANY_STAFF | company | business | NULL | SYSTEM_BUILTIN | NULL | ACTIVE | true |
+
+`is_reserved = true` does not itself grant permission.
+
+Effective authorization remains derived through canonical role assignment,
+role-permission mapping, company context, RLS, last-admin protection, and all
+other existing authorization rules.
+
+The existing bootstrap permission catalog and role-permission cardinalities
+remain unchanged:
+
+- common roles = 3
+- Foundation common permissions = 12
+- role-permission mappings = 22
+- COMPANY_SYSTEM_ADMIN mappings = 12
+- COMPANY_ADMIN mappings = 10
+- COMPANY_STAFF mappings = 0
+

@@ -1255,3 +1255,156 @@ Canonical system bootstrap `role_permission` rows:
 - have no human grantor;
 - are ACTIVE.
 
+
+<!-- ERP_LOGIN_AUTH_ACTOR_PRESENCE_AND_RESERVED_SEED_EXACTNESS_V1 -->
+
+# ERP Login/Auth Actor Presence and Reserved Seed Implementation Exactness V1
+
+## Persisted actor presence implementation
+
+The generic persisted Execution Actor physical template remains REQUIRED by
+default.
+
+Exactly two field-specific overrides exist.
+
+### system.db_session.ended_by
+
+The exact additive columns are:
+
+    ended_by_actor_type text NULL
+    ended_by_login_account_id uuid NULL
+    ended_by_service_identity_id uuid NULL
+    ended_by_requested_by_login_account_id uuid NULL
+
+`ended_by_actor_type` is nullable because an ACTIVE Session has not yet
+produced an end event.
+
+Its exact logical CHECKs are:
+
+    CONSTRAINT ck_db_session__ended_by_actor_type
+    CHECK (
+      ended_by_actor_type IS NULL
+      OR ended_by_actor_type IN ('HUMAN','SERVICE')
+    )
+
+and:
+
+    CONSTRAINT ck_db_session__ended_by_actor_shape
+    CHECK (
+      (
+        ended_at IS NULL
+        AND ended_by_actor_type IS NULL
+        AND ended_by_login_account_id IS NULL
+        AND ended_by_service_identity_id IS NULL
+        AND ended_by_requested_by_login_account_id IS NULL
+      )
+      OR
+      (
+        ended_at IS NOT NULL
+        AND
+        (
+          (
+            ended_by_actor_type = 'HUMAN'
+            AND ended_by_login_account_id IS NOT NULL
+            AND ended_by_service_identity_id IS NULL
+            AND ended_by_requested_by_login_account_id IS NULL
+          )
+          OR
+          (
+            ended_by_actor_type = 'SERVICE'
+            AND ended_by_login_account_id IS NULL
+            AND ended_by_service_identity_id IS NOT NULL
+          )
+        )
+      )
+    )
+
+The three actor FKs use the existing canonical Execution Actor FK template.
+
+### system.exec_run_request.picked_by
+
+The exact additive columns are:
+
+    picked_by_actor_type text NULL
+    picked_by_login_account_id uuid NULL
+    picked_by_service_identity_id uuid NULL
+    picked_by_requested_by_login_account_id uuid NULL
+
+`picked_by_actor_type` is nullable because a PENDING/unpicked execution
+request has not yet produced a pick event.
+
+Its exact logical CHECKs are:
+
+    CONSTRAINT ck_exec_run_request__picked_by_actor_type
+    CHECK (
+      picked_by_actor_type IS NULL
+      OR picked_by_actor_type IN ('HUMAN','SERVICE')
+    )
+
+and:
+
+    CONSTRAINT ck_exec_run_request__picked_by_actor_shape
+    CHECK (
+      (
+        picked_at IS NULL
+        AND picked_by_actor_type IS NULL
+        AND picked_by_login_account_id IS NULL
+        AND picked_by_service_identity_id IS NULL
+        AND picked_by_requested_by_login_account_id IS NULL
+      )
+      OR
+      (
+        picked_at IS NOT NULL
+        AND
+        (
+          (
+            picked_by_actor_type = 'HUMAN'
+            AND picked_by_login_account_id IS NOT NULL
+            AND picked_by_service_identity_id IS NULL
+            AND picked_by_requested_by_login_account_id IS NULL
+          )
+          OR
+          (
+            picked_by_actor_type = 'SERVICE'
+            AND picked_by_login_account_id IS NULL
+            AND picked_by_service_identity_id IS NOT NULL
+          )
+        )
+      )
+    )
+
+The three actor FKs use the existing canonical Execution Actor FK template.
+
+### Required versus OPTIONAL_EVENT compilation
+
+`008_ERP_LOGIN_AUTH_ACTOR_MIGRATION.sql` must compile:
+
+- 15 REQUIRED actor groups with `<P>_actor_type text NOT NULL`;
+- 2 OPTIONAL_EVENT actor groups with `<P>_actor_type text NULL`.
+
+It must not fabricate placeholder actors for absent lifecycle events.
+
+Trusted write paths must persist:
+
+- `ended_at` and the typed `ended_by` group atomically;
+- `picked_at` and the typed `picked_by` group atomically.
+
+The original legacy actor columns remain during initial additive adoption.
+
+## Reserved canonical role seed implementation
+
+`005_ERP_LOGIN_AUTH_CANONICAL_SEED.sql` must explicitly seed
+`is_reserved = true` for:
+
+- COMPANY_SYSTEM_ADMIN
+- COMPANY_ADMIN
+- COMPANY_STAFF
+
+It must not rely on the physical column default, because the physical default
+is `false`.
+
+Existing-row exactness validation must treat an existing canonical bootstrap
+role with `is_reserved <> true` as a conflicting row and stop.
+
+No permission cardinality changes are introduced by this closure.
+

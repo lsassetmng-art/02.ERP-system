@@ -506,3 +506,57 @@ with the exact canonical seeded attributes.
 Silent overwrite, semantic widening, and automatic privilege escalation are
 prohibited.
 
+
+<!-- ERP_LOGIN_AUTH_ACTOR_PRESENCE_AND_RESERVED_SEED_EXACTNESS_V1 -->
+
+# ERP Login/Auth Actor Presence and Reserved Seed Acceptance V1
+
+Implementation acceptance additionally requires all of the following.
+
+## Persisted Execution Actor presence
+
+- total classified Execution Actor field count = 17
+- REQUIRED presence field count = 15
+- OPTIONAL_EVENT presence field count = 2
+- `system.db_session.ended_by` presence = OPTIONAL_EVENT
+- `system.db_session.ended_at` is the end-event presence authority
+- `system.exec_run_request.picked_by` presence = OPTIONAL_EVENT
+- `system.exec_run_request.picked_at` is the pick-event presence authority
+
+For each OPTIONAL_EVENT actor group:
+
+- absent event means all four typed actor columns are NULL;
+- present event means a valid HUMAN or SERVICE actor group is required;
+- placeholder/fabricated actor attribution is prohibited;
+- event timestamp and typed actor attribution are written atomically;
+- existing Execution Actor FK and provenance rules remain unchanged.
+
+The other fifteen persisted Execution Actor groups continue to require
+non-null actor_type.
+
+## Reserved bootstrap roles
+
+All three canonical common role seeds must satisfy:
+
+- role_origin = SYSTEM_BUILTIN
+- owner_company_id IS NULL
+- is_reserved = true
+
+The three exact roles are:
+
+- COMPANY_SYSTEM_ADMIN
+- COMPANY_ADMIN
+- COMPANY_STAFF
+
+Acceptance must reject any canonical bootstrap role row for these natural keys
+when `is_reserved` is false or NULL.
+
+Permission and mapping cardinalities remain:
+
+- common role seed count = 3
+- permission seed count = 12
+- role-permission mapping count = 22
+- COMPANY_SYSTEM_ADMIN mapping count = 12
+- COMPANY_ADMIN mapping count = 10
+- COMPANY_STAFF mapping count = 0
+
