@@ -2353,3 +2353,159 @@ During initial adoption:
 - populated legacy data requires explicit migration review
 - zero-row evidence permits a no-data path only after apply-time revalidation
 - legacy column removal is outside the initial Login/Auth implementation phase
+
+<!-- ERP_LOGIN_AUTH_BOOTSTRAP_SEED_EXACTNESS_V1 -->
+
+# ERP Login/Auth Canonical Bootstrap Seed Exactness V1
+
+This extension closes the previously unresolved exact bootstrap seed catalog
+for the common Foundation-owned Login/Auth roles, permissions, and
+role-permission mappings.
+
+It does not authorize DB mutation and does not convert any legacy role,
+screen permission, permission group, or company permission into canonical
+Login/Auth authority.
+
+## Common built-in role seed rows
+
+Exactly three common company role definitions are seeded:
+
+| role_code | role_name | scope_type | role_category | module_code | role-origin semantic | owner_company_id | initial lifecycle |
+|---|---|---|---|---|---|---|---|
+| COMPANY_SYSTEM_ADMIN | COMPANY_SYSTEM_ADMIN | company | administrative | NULL | SYSTEM_BUILTIN | NULL | ACTIVE |
+| COMPANY_ADMIN | COMPANY_ADMIN | company | administrative | NULL | SYSTEM_BUILTIN | NULL | ACTIVE |
+| COMPANY_STAFF | COMPANY_STAFF | company | business | NULL | SYSTEM_BUILTIN | NULL | ACTIVE |
+
+For these built-in common roles:
+
+- `role_name` intentionally equals the stable `role_code`;
+- localized presentation labels are UI/localization responsibility and are
+  resolved from `role_code`;
+- the physical role-origin field defined by the exact physical model uses
+  `SYSTEM_BUILTIN`;
+- `owner_company_id` is NULL because these are reusable canonical definitions,
+  not Company Custom Role definitions;
+- `module_code` is NULL because these are cross-module common roles;
+- built-in mutation through ordinary company custom-role APIs remains
+  prohibited;
+- generated identifiers and audit timestamps use the exact DDL defaults.
+
+No legacy `ADMIN`, `OPERATOR`, governance role, system role, permission group,
+screen permission, or other legacy role is automatically promoted into these
+rows.
+
+## Foundation common permission seed catalog
+
+Exactly twelve Foundation common administrative permission definitions are
+seeded.
+
+All twelve use:
+
+- `module_code = NULL`;
+- the exact `resource_code` and `action_code` below;
+- generated identifier and timestamp columns from the exact DDL defaults.
+
+Descriptions are informational metadata only and are never authorization
+authority.
+
+| No. | module_code | resource_code | action_code | exact description |
+|---:|---|---|---|---|
+| 01 | NULL | USER_PROVISIONING | READ | Read company user provisioning state |
+| 02 | NULL | USER_PROVISIONING | MANAGE | Manage company application and invitation provisioning |
+| 03 | NULL | COMPANY_MEMBERSHIP | READ | Read company membership state |
+| 04 | NULL | COMPANY_MEMBERSHIP | MANAGE | Manage membership in the current company |
+| 05 | NULL | ROLE_DEFINITION | READ | Read effective and available role definitions |
+| 06 | NULL | ROLE_DEFINITION | MANAGE | Manage permitted Company Custom Role definitions |
+| 07 | NULL | ROLE_ASSIGNMENT | READ | Read company role assignments |
+| 08 | NULL | ROLE_ASSIGNMENT | MANAGE | Manage permitted company role assignments |
+| 09 | NULL | COMPANY_AUTH_POLICY | READ | Read company authentication policy |
+| 10 | NULL | COMPANY_AUTH_POLICY | MANAGE | Manage company authentication policy |
+| 11 | NULL | SERVICE_ADMINISTRATION | READ | Read company-scoped Service Identity administration state |
+| 12 | NULL | SERVICE_ADMINISTRATION | MANAGE | Manage company-scoped Service Identity administration |
+
+These permissions are Foundation/common security permissions only.
+
+They do not grant accounting, finance, sales, purchasing, procurement,
+inventory, warehouse, logistics, manufacturing, HR, payroll, approval,
+audit-business, or any other source-module business privilege.
+
+Source modules continue to own and seed their own module-specific role and
+permission semantics in their own implementation change units.
+
+## Exact common role-permission seed mappings
+
+`COMPANY_SYSTEM_ADMIN` receives all twelve common permissions.
+
+`COMPANY_ADMIN` receives exactly these ten common permissions:
+
+- USER_PROVISIONING / READ
+- USER_PROVISIONING / MANAGE
+- COMPANY_MEMBERSHIP / READ
+- COMPANY_MEMBERSHIP / MANAGE
+- ROLE_DEFINITION / READ
+- ROLE_DEFINITION / MANAGE
+- ROLE_ASSIGNMENT / READ
+- ROLE_ASSIGNMENT / MANAGE
+- COMPANY_AUTH_POLICY / READ
+- SERVICE_ADMINISTRATION / READ
+
+`COMPANY_ADMIN` does not receive:
+
+- COMPANY_AUTH_POLICY / MANAGE
+- SERVICE_ADMINISTRATION / MANAGE
+
+`COMPANY_STAFF` receives zero `role_permission` seed rows.
+
+Therefore:
+
+- COMPANY_SYSTEM_ADMIN mapping count = 12
+- COMPANY_ADMIN mapping count = 10
+- COMPANY_STAFF mapping count = 0
+- total canonical common role-permission seed mapping count = 22
+
+Seeded role-permission rows are initially ACTIVE.
+
+Their effective start uses the canonical physical column default/current
+apply transaction time defined by the exact DDL implementation, their
+effective end is NULL, and the human grantor reference is NULL because these
+are canonical system bootstrap rows rather than a human discretionary grant.
+
+## Permission semantic boundaries
+
+`USER_PROVISIONING / MANAGE` is limited to governed application/invitation
+and bootstrap-adjacent company provisioning operations. It does not fabricate
+provider identity.
+
+`COMPANY_MEMBERSHIP / MANAGE` operates only within the authorized current
+company and does not authorize disabling or deleting the global Login Account.
+
+`ROLE_DEFINITION / MANAGE` is limited to permitted `COMPANY_CUSTOM`
+definitions for the authorized company. It does not authorize mutation of
+SYSTEM_BUILTIN or MODULE_BUILTIN definitions.
+
+`ROLE_ASSIGNMENT / MANAGE` remains subject to all existing grant-boundary,
+self-elevation, reserved-role, scope, last-admin, and separation-of-duties
+rules. Possession of this permission alone does not bypass those rules.
+
+`COMPANY_AUTH_POLICY / MANAGE` is intentionally reserved to
+COMPANY_SYSTEM_ADMIN in the common bootstrap mapping.
+
+`SERVICE_ADMINISTRATION / MANAGE` is intentionally reserved to
+COMPANY_SYSTEM_ADMIN in the common bootstrap mapping and remains constrained
+to authorized company-scoped service administration. It does not turn
+`service_role` into Service Identity and does not resolve the intentionally
+UNDECIDED physical service credential secret store.
+
+The permission catalog grants no implicit authority by role name.
+Authorization still resolves through effective `role_permission`.
+
+## Seed conflict rule
+
+Canonical seed application is fail-closed.
+
+If a row with the same canonical natural key already exists but any
+canonical seeded attribute conflicts with this extension, automatic update,
+overwrite, merge, promotion, or reinterpretation is prohibited.
+
+The implementation must stop and require explicit review.
+

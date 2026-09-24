@@ -1133,3 +1133,125 @@ Persisted actor adoption is additive:
 
 No initial actor migration may drop or mechanically repoint an existing legacy
 actor column.
+
+<!-- ERP_LOGIN_AUTH_BOOTSTRAP_SEED_EXACTNESS_V1 -->
+
+# ERP Login/Auth Bootstrap Seed Implementation Exactness V1
+
+`005_ERP_LOGIN_AUTH_CANONICAL_SEED.sql` owns only the canonical bootstrap
+seed catalog defined by the canonical model.
+
+Its exact seed cardinalities are:
+
+- common built-in role definitions: 3
+- Foundation common permission definitions: 12
+- common role-permission mappings: 22
+- COMPANY_STAFF role-permission mappings: 0
+
+## Required application order
+
+The seed implementation order is exactly:
+
+1. validate existing canonical role natural keys;
+2. insert missing common built-in role definitions;
+3. validate existing canonical permission natural keys;
+4. insert missing Foundation common permission definitions;
+5. resolve role and permission identifiers from canonical natural keys;
+6. validate existing effective role-permission natural keys;
+7. insert missing canonical role-permission mappings;
+8. verify exact post-state cardinalities and attributes.
+
+The seed implementation must be idempotent for an already exact canonical
+post-state.
+
+## Conflict behavior
+
+`005` must not use a conflicting existing row as permission to change the
+canonical definition.
+
+For every seed natural key:
+
+- absent row -> insert exact canonical seed;
+- exact row -> keep;
+- conflicting row -> STOP.
+
+`ON CONFLICT DO UPDATE` is prohibited for canonical built-in seed repair.
+
+An implementation may use `ON CONFLICT DO NOTHING` only after an explicit
+precondition check establishes that an existing row is already exact.
+
+Legacy role or permission rows must never be used as the conflict target for
+canonical seed identity.
+
+## Exact role seed semantics
+
+The three exact common role codes are:
+
+- COMPANY_SYSTEM_ADMIN
+- COMPANY_ADMIN
+- COMPANY_STAFF
+
+Their canonical `role_name` values equal their role codes.
+
+They are:
+
+- company scope;
+- reusable common built-in definitions;
+- SYSTEM_BUILTIN origin;
+- owner_company_id NULL;
+- module_code NULL;
+- initially ACTIVE.
+
+No legacy role is automatically renamed, copied, promoted, or mapped to one
+of these roles.
+
+## Exact permission natural keys
+
+All canonical bootstrap common permissions use `module_code IS NULL`.
+
+Their exact `(resource_code, action_code)` keys are:
+
+1. (USER_PROVISIONING, READ)
+2. (USER_PROVISIONING, MANAGE)
+3. (COMPANY_MEMBERSHIP, READ)
+4. (COMPANY_MEMBERSHIP, MANAGE)
+5. (ROLE_DEFINITION, READ)
+6. (ROLE_DEFINITION, MANAGE)
+7. (ROLE_ASSIGNMENT, READ)
+8. (ROLE_ASSIGNMENT, MANAGE)
+9. (COMPANY_AUTH_POLICY, READ)
+10. (COMPANY_AUTH_POLICY, MANAGE)
+11. (SERVICE_ADMINISTRATION, READ)
+12. (SERVICE_ADMINISTRATION, MANAGE)
+
+No business-module permission is seeded by `005`.
+
+## Exact mapping ownership
+
+COMPANY_SYSTEM_ADMIN maps to all twelve keys.
+
+COMPANY_ADMIN maps to all keys except:
+
+- (COMPANY_AUTH_POLICY, MANAGE)
+- (SERVICE_ADMINISTRATION, MANAGE)
+
+COMPANY_STAFF maps to none.
+
+Permission possession does not bypass RLS, company-context validation,
+reserved-role guards, last-admin protection, role-scope validation,
+self-elevation protection, or Service Identity boundaries.
+
+## Surrogate and temporal values
+
+The canonical natural keys above are the seed identity authority.
+
+Generated UUIDs and ordinary audit timestamps use canonical DDL defaults.
+
+Canonical system bootstrap `role_permission` rows:
+
+- begin effective at application using the canonical current-transaction
+  temporal default/implementation value;
+- have no effective end;
+- have no human grantor;
+- are ACTIVE.
+

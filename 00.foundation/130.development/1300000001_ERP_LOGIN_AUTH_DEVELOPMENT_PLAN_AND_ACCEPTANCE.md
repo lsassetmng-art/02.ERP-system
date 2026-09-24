@@ -419,3 +419,90 @@ Login/Auth unresolved gate.
 
 P1 Procurement Quantity remains on HOLD until Login/Auth implementation
 acceptance.
+
+<!-- ERP_LOGIN_AUTH_BOOTSTRAP_SEED_EXACTNESS_V1 -->
+
+# ERP Login/Auth Bootstrap Seed Exactness Acceptance V1
+
+Bootstrap seed acceptance requires all of the following.
+
+## Exact role acceptance
+
+- common built-in role count = 3
+- COMPANY_SYSTEM_ADMIN exists exactly once
+- COMPANY_ADMIN exists exactly once
+- COMPANY_STAFF exists exactly once
+- all three have `scope_type = company`
+- COMPANY_SYSTEM_ADMIN category = administrative
+- COMPANY_ADMIN category = administrative
+- COMPANY_STAFF category = business
+- all three have `module_code IS NULL`
+- all three are SYSTEM_BUILTIN
+- all three have `owner_company_id IS NULL`
+- all three begin ACTIVE
+- each canonical role_name equals its role_code
+
+## Exact permission acceptance
+
+Foundation bootstrap common permission count = 12.
+
+Every bootstrap permission has `module_code IS NULL`.
+
+The twelve exact resource/action natural keys are:
+
+- USER_PROVISIONING / READ
+- USER_PROVISIONING / MANAGE
+- COMPANY_MEMBERSHIP / READ
+- COMPANY_MEMBERSHIP / MANAGE
+- ROLE_DEFINITION / READ
+- ROLE_DEFINITION / MANAGE
+- ROLE_ASSIGNMENT / READ
+- ROLE_ASSIGNMENT / MANAGE
+- COMPANY_AUTH_POLICY / READ
+- COMPANY_AUTH_POLICY / MANAGE
+- SERVICE_ADMINISTRATION / READ
+- SERVICE_ADMINISTRATION / MANAGE
+
+No module-specific business permission is created by this seed.
+
+## Exact mapping acceptance
+
+- COMPANY_SYSTEM_ADMIN mapping count = 12
+- COMPANY_ADMIN mapping count = 10
+- COMPANY_STAFF mapping count = 0
+- total mapping count = 22
+
+COMPANY_ADMIN must not have:
+
+- COMPANY_AUTH_POLICY / MANAGE
+- SERVICE_ADMINISTRATION / MANAGE
+
+## Legacy non-promotion acceptance
+
+No seed result may be derived automatically from:
+
+- governance.role
+- governance.role_permission
+- system.role_def
+- system.role_screen_permission
+- core.permission_groups
+- core.permission_group_permissions
+- core.user_permissions
+- legacy ADMIN
+- legacy OPERATOR
+- screen action or screen permission state
+
+In particular:
+
+- ADMIN -> COMPANY_SYSTEM_ADMIN automatic mapping = prohibited
+- legacy screen permission -> canonical permission automatic mapping =
+  prohibited
+
+## Conflict acceptance
+
+Seed application must fail when an existing canonical natural key conflicts
+with the exact canonical seeded attributes.
+
+Silent overwrite, semantic widening, and automatic privilege escalation are
+prohibited.
+
