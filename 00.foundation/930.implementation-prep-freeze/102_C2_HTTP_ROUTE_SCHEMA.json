@@ -1,0 +1,6785 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "C2 selected HTTP operation contracts",
+  "description": "Design-only schema registry; each operation selects its own path/input/success subschema. Not a generic top-level payload validator. No activation until all implementation gates are closed. Read detail projections currently specify header fields only.",
+  "x_routes": [
+    {
+      "module_code": "03.crm",
+      "resource_code": "relationship",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/crm/relationships",
+      "path_schema": "#/$defs/route_01_path",
+      "input_schema": "#/$defs/route_01_input",
+      "success_schema": "#/$defs/route_01_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "03.crm",
+      "resource_code": "interaction",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/crm/interactions",
+      "path_schema": "#/$defs/route_02_path",
+      "input_schema": "#/$defs/route_02_input",
+      "success_schema": "#/$defs/route_02_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "03.crm",
+      "resource_code": "followup",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/crm/followups",
+      "path_schema": "#/$defs/route_03_path",
+      "input_schema": "#/$defs/route_03_input",
+      "success_schema": "#/$defs/route_03_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "03.crm",
+      "resource_code": "context",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/crm/customers/{customer_id}/context-summary",
+      "path_schema": "#/$defs/route_04_path",
+      "input_schema": "#/$defs/route_04_input",
+      "success_schema": "#/$defs/route_04_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "03.crm",
+      "resource_code": "relationship",
+      "action_code": "handoff.execute",
+      "method": "POST",
+      "path": "/crm/relationships/{id}/lead-candidates",
+      "path_schema": "#/$defs/route_05_path",
+      "input_schema": "#/$defs/route_05_input",
+      "success_schema": "#/$defs/route_05_success",
+      "success_status": 202,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "03.crm",
+      "resource_code": "relationship",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/crm/relationships",
+      "path_schema": "#/$defs/route_06_path",
+      "input_schema": "#/$defs/route_06_input",
+      "success_schema": "#/$defs/route_06_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "03.crm",
+      "resource_code": "relationship",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/crm/relationships/{id}",
+      "path_schema": "#/$defs/route_07_path",
+      "input_schema": "#/$defs/route_07_input",
+      "success_schema": "#/$defs/route_07_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "DETAIL_PROJECTION_EXTENSION_REQUIRED"
+    },
+    {
+      "module_code": "03.crm",
+      "resource_code": "followup",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/crm/followups/{id}/complete",
+      "path_schema": "#/$defs/route_08_path",
+      "input_schema": "#/$defs/route_08_input",
+      "success_schema": "#/$defs/route_08_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "lead",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/sfa/leads",
+      "path_schema": "#/$defs/route_09_path",
+      "input_schema": "#/$defs/route_09_input",
+      "success_schema": "#/$defs/route_09_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "lead",
+      "action_code": "qualify",
+      "method": "POST",
+      "path": "/sfa/leads/{id}/qualifications",
+      "path_schema": "#/$defs/route_10_path",
+      "input_schema": "#/$defs/route_10_input",
+      "success_schema": "#/$defs/route_10_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "lead",
+      "action_code": "convert",
+      "method": "POST",
+      "path": "/sfa/leads/{id}/convert",
+      "path_schema": "#/$defs/route_11_path",
+      "input_schema": "#/$defs/route_11_input",
+      "success_schema": "#/$defs/route_11_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "opportunity",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/sfa/opportunities/{id}/stage",
+      "path_schema": "#/$defs/route_12_path",
+      "input_schema": "#/$defs/route_12_input",
+      "success_schema": "#/$defs/route_12_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "activity",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/sfa/activities",
+      "path_schema": "#/$defs/route_13_path",
+      "input_schema": "#/$defs/route_13_input",
+      "success_schema": "#/$defs/route_13_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "opportunity",
+      "action_code": "handoff.execute",
+      "method": "POST",
+      "path": "/sfa/opportunities/{id}/quote-request",
+      "path_schema": "#/$defs/route_14_path",
+      "input_schema": "#/$defs/route_14_input",
+      "success_schema": "#/$defs/route_14_success",
+      "success_status": 202,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "lead",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/sfa/leads",
+      "path_schema": "#/$defs/route_15_path",
+      "input_schema": "#/$defs/route_15_input",
+      "success_schema": "#/$defs/route_15_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "lead",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/sfa/leads/{id}",
+      "path_schema": "#/$defs/route_16_path",
+      "input_schema": "#/$defs/route_16_input",
+      "success_schema": "#/$defs/route_16_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "DETAIL_PROJECTION_EXTENSION_REQUIRED"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "opportunity",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/sfa/opportunities",
+      "path_schema": "#/$defs/route_17_path",
+      "input_schema": "#/$defs/route_17_input",
+      "success_schema": "#/$defs/route_17_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "02.sfa",
+      "resource_code": "opportunity",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/sfa/opportunities/{id}",
+      "path_schema": "#/$defs/route_18_path",
+      "input_schema": "#/$defs/route_18_input",
+      "success_schema": "#/$defs/route_18_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "STAGE_HISTORY_PROJECTION_REQUIRED"
+    },
+    {
+      "module_code": "01.sales",
+      "resource_code": "quote",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/sales/quotes",
+      "path_schema": "#/$defs/route_19_path",
+      "input_schema": "#/$defs/route_19_input",
+      "success_schema": "#/$defs/route_19_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "01.sales",
+      "resource_code": "quote",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/sales/quotes/{id}/revisions/{revision_no}/submit-review",
+      "path_schema": "#/$defs/route_20_path",
+      "input_schema": "#/$defs/route_20_input",
+      "success_schema": "#/$defs/route_20_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "01.sales",
+      "resource_code": "quote",
+      "action_code": "issue",
+      "method": "POST",
+      "path": "/sales/quotes/{id}/revisions/{revision_no}/issue",
+      "path_schema": "#/$defs/route_21_path",
+      "input_schema": "#/$defs/route_21_input",
+      "success_schema": "#/$defs/route_21_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "01.sales",
+      "resource_code": "quote",
+      "action_code": "acceptance.record",
+      "method": "POST",
+      "path": "/sales/quotes/{id}/acceptance",
+      "path_schema": "#/$defs/route_22_path",
+      "input_schema": "#/$defs/route_22_input",
+      "success_schema": "#/$defs/route_22_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "01.sales",
+      "resource_code": "quote",
+      "action_code": "handoff.execute",
+      "method": "POST",
+      "path": "/sales/quotes/{id}/handoff",
+      "path_schema": "#/$defs/route_23_path",
+      "input_schema": "#/$defs/route_23_input",
+      "success_schema": "#/$defs/route_23_success",
+      "success_status": 202,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "01.sales",
+      "resource_code": "quote",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/sales/quotes",
+      "path_schema": "#/$defs/route_24_path",
+      "input_schema": "#/$defs/route_24_input",
+      "success_schema": "#/$defs/route_24_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "01.sales",
+      "resource_code": "quote",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/sales/quotes/{id}",
+      "path_schema": "#/$defs/route_25_path",
+      "input_schema": "#/$defs/route_25_input",
+      "success_schema": "#/$defs/route_25_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "QUOTE_LINES_AND_REVISIONS_PROJECTION_REQUIRED"
+    },
+    {
+      "module_code": "04.order-management",
+      "resource_code": "order",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/order-management/orders",
+      "path_schema": "#/$defs/route_26_path",
+      "input_schema": "#/$defs/route_26_input",
+      "success_schema": "#/$defs/route_26_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "DIRECT_ENTRY_CONTRACT_OPEN; ACCEPTED_BASIS_REQUIRES_VERIFIED_INBOX"
+    },
+    {
+      "module_code": "04.order-management",
+      "resource_code": "order",
+      "action_code": "release",
+      "method": "POST",
+      "path": "/order-management/orders/{id}/release",
+      "path_schema": "#/$defs/route_27_path",
+      "input_schema": "#/$defs/route_27_input",
+      "success_schema": "#/$defs/route_27_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "04.order-management",
+      "resource_code": "order",
+      "action_code": "hold.manage",
+      "method": "POST",
+      "path": "/order-management/orders/{id}/holds",
+      "path_schema": "#/$defs/route_28_path",
+      "input_schema": "#/$defs/route_28_input",
+      "success_schema": "#/$defs/route_28_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "04.order-management",
+      "resource_code": "order",
+      "action_code": "hold.manage",
+      "method": "POST",
+      "path": "/order-management/orders/{id}/holds/{hold_id}/release",
+      "path_schema": "#/$defs/route_29_path",
+      "input_schema": "#/$defs/route_29_input",
+      "success_schema": "#/$defs/route_29_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "04.order-management",
+      "resource_code": "order",
+      "action_code": "cancel",
+      "method": "POST",
+      "path": "/order-management/orders/{id}/cancel",
+      "path_schema": "#/$defs/route_30_path",
+      "input_schema": "#/$defs/route_30_input",
+      "success_schema": "#/$defs/route_30_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "04.order-management",
+      "resource_code": "order",
+      "action_code": "handoff.execute",
+      "method": "POST",
+      "path": "/order-management/orders/{id}/billing-requests",
+      "path_schema": "#/$defs/route_31_path",
+      "input_schema": "#/$defs/route_31_input",
+      "success_schema": "#/$defs/route_31_success",
+      "success_status": 202,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "04.order-management",
+      "resource_code": "order",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/order-management/orders",
+      "path_schema": "#/$defs/route_32_path",
+      "input_schema": "#/$defs/route_32_input",
+      "success_schema": "#/$defs/route_32_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "04.order-management",
+      "resource_code": "order",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/order-management/orders/{id}",
+      "path_schema": "#/$defs/route_33_path",
+      "input_schema": "#/$defs/route_33_input",
+      "success_schema": "#/$defs/route_33_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "ORDER_LINES_HOLDS_AND_PROGRESS_PROJECTION_REQUIRED"
+    },
+    {
+      "module_code": "05.billing",
+      "resource_code": "billable_event",
+      "action_code": "consume",
+      "method": "POST",
+      "path": "/billing/billable-events/consume",
+      "path_schema": "#/$defs/route_34_path",
+      "input_schema": "#/$defs/route_34_input",
+      "success_schema": "#/$defs/route_34_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "AUTHENTICATED_SOURCE_ONLY; MULTILINE_RESULT_SELECTION"
+    },
+    {
+      "module_code": "05.billing",
+      "resource_code": "invoice",
+      "action_code": "write",
+      "method": "POST",
+      "path": "/billing/invoices",
+      "path_schema": "#/$defs/route_35_path",
+      "input_schema": "#/$defs/route_35_input",
+      "success_schema": "#/$defs/route_35_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "05.billing",
+      "resource_code": "invoice",
+      "action_code": "issue",
+      "method": "POST",
+      "path": "/billing/invoices/{id}/issue",
+      "path_schema": "#/$defs/route_36_path",
+      "input_schema": "#/$defs/route_36_input",
+      "success_schema": "#/$defs/route_36_success",
+      "success_status": 200,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "05.billing",
+      "resource_code": "memo",
+      "action_code": "request",
+      "method": "POST",
+      "path": "/billing/invoices/{id}/credit-memo-request",
+      "path_schema": "#/$defs/route_37_path",
+      "input_schema": "#/$defs/route_37_input",
+      "success_schema": "#/$defs/route_37_success",
+      "success_status": 201,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "05.billing",
+      "resource_code": "invoice",
+      "action_code": "handoff.execute",
+      "method": "POST",
+      "path": "/billing/invoices/{id}/accounting-reference/send",
+      "path_schema": "#/$defs/route_38_path",
+      "input_schema": "#/$defs/route_38_input",
+      "success_schema": "#/$defs/route_38_success",
+      "success_status": 202,
+      "idempotency_key_required": true,
+      "if_match_required": true,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "05.billing",
+      "resource_code": "invoice",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/billing/invoices",
+      "path_schema": "#/$defs/route_39_path",
+      "input_schema": "#/$defs/route_39_input",
+      "success_schema": "#/$defs/route_39_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "COMMON_RUNTIME_GATES"
+    },
+    {
+      "module_code": "05.billing",
+      "resource_code": "invoice",
+      "action_code": "read",
+      "method": "GET",
+      "path": "/billing/invoices/{id}",
+      "path_schema": "#/$defs/route_40_path",
+      "input_schema": "#/$defs/route_40_input",
+      "success_schema": "#/$defs/route_40_success",
+      "success_status": 200,
+      "idempotency_key_required": false,
+      "if_match_required": false,
+      "implementation_gate": "INVOICE_LINES_ADJUSTMENTS_AND_POSTING_PROJECTION_REQUIRED"
+    }
+  ],
+  "$defs": {
+    "route_01_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_01_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "master_customer_or_partner_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "account_owner_reference_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "primary_contact_reference_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "account_status": {
+          "type": "string",
+          "enum": [
+            "prospect",
+            "active"
+          ]
+        },
+        "relationship_stage": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "prospecting",
+            "engaged",
+            "active_customer",
+            "growth",
+            "retention",
+            "at_risk",
+            "lost",
+            "reactivation"
+          ]
+        }
+      },
+      "required": [
+        "master_customer_or_partner_id",
+        "account_owner_reference_or_null",
+        "primary_contact_reference_or_null",
+        "account_status",
+        "relationship_stage"
+      ]
+    },
+    "route_01_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crm_account_profile_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "account_status": {
+              "type": "string",
+              "enum": [
+                "prospect",
+                "active",
+                "inactive",
+                "dormant",
+                "blocked_for_crm",
+                "churned",
+                "merged_reference",
+                "cancelled",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "crm_account_profile_id",
+            "account_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_02_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_02_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "crm_account_profile_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "crm_contact_profile_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interaction_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "interaction_channel": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "interaction_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+        },
+        "interaction_summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "interaction_outcome": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "next_action_reference_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "crm_account_profile_id",
+        "crm_contact_profile_id_or_null",
+        "interaction_type",
+        "interaction_channel",
+        "interaction_at",
+        "interaction_summary",
+        "interaction_outcome",
+        "next_action_reference_or_null"
+      ]
+    },
+    "route_02_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crm_interaction_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "crm_interaction_id"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_03_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_03_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "crm_account_profile_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "plan_title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "plan_purpose": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "due_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+        },
+        "owner_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        }
+      },
+      "required": [
+        "crm_account_profile_id",
+        "plan_title",
+        "plan_purpose",
+        "due_at",
+        "owner_reference"
+      ]
+    },
+    "route_03_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crm_followup_plan_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "followup_status": {
+              "const": "open"
+            }
+          },
+          "required": [
+            "crm_followup_plan_id",
+            "followup_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_04_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "customer_id"
+      ]
+    },
+    "route_04_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_04_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "customer_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "crm_account_profile_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "account_status": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "prospect",
+                    "active",
+                    "inactive",
+                    "dormant",
+                    "blocked_for_crm",
+                    "churned",
+                    "merged_reference",
+                    "cancelled",
+                    "superseded"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "relationship_status": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "prospective",
+                    "active",
+                    "monitored",
+                    "at_risk",
+                    "recovering",
+                    "dormant",
+                    "closed"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "relationship_health": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "strong",
+                    "stable",
+                    "watch",
+                    "weak",
+                    "critical"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "last_interaction_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_followup_due_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "risk_flag": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "summary": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "customer_id",
+            "crm_account_profile_id",
+            "account_status",
+            "relationship_status",
+            "relationship_health",
+            "last_interaction_at",
+            "next_followup_due_at",
+            "risk_flag",
+            "summary"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_05_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_05_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_type": {
+          "type": "string",
+          "enum": [
+            "new_lead",
+            "upsell_candidate",
+            "cross_sell_candidate",
+            "renewal_candidate",
+            "reactivation_candidate",
+            "opportunity_candidate",
+            "complaint_recovery_candidate"
+          ]
+        },
+        "candidate_summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "crm_contact_profile_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interaction_reference_set_or_null": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "module_code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "object_type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "module_code",
+                  "object_type",
+                  "object_id"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "product_or_service_interest_or_null": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimated_need_date_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_score_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "candidate_type",
+        "candidate_summary",
+        "crm_contact_profile_id_or_null",
+        "interaction_reference_set_or_null",
+        "product_or_service_interest_or_null",
+        "estimated_need_date_or_null",
+        "candidate_score_or_null"
+      ]
+    },
+    "route_05_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crm_sfa_candidate_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "crm_sfa_candidate_id"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_06_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_06_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "account_status": {
+          "type": "string",
+          "enum": [
+            "prospect",
+            "active",
+            "inactive",
+            "dormant",
+            "blocked_for_crm",
+            "churned",
+            "merged_reference",
+            "cancelled",
+            "superseded"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": []
+    },
+    "route_06_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "crm_account_profile_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "master_customer_or_partner_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "account_status": {
+                    "type": "string",
+                    "enum": [
+                      "prospect",
+                      "active",
+                      "inactive",
+                      "dormant",
+                      "blocked_for_crm",
+                      "churned",
+                      "merged_reference",
+                      "cancelled",
+                      "superseded"
+                    ]
+                  },
+                  "relationship_stage": {
+                    "type": "string",
+                    "enum": [
+                      "unknown",
+                      "prospecting",
+                      "engaged",
+                      "active_customer",
+                      "growth",
+                      "retention",
+                      "at_risk",
+                      "lost",
+                      "reactivation"
+                    ]
+                  },
+                  "relationship_health": {
+                    "type": "string",
+                    "enum": [
+                      "strong",
+                      "stable",
+                      "watch",
+                      "weak",
+                      "critical"
+                    ]
+                  },
+                  "risk_flag": {
+                    "type": "boolean"
+                  },
+                  "dormancy_flag": {
+                    "type": "boolean"
+                  },
+                  "account_owner_reference": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "module_code": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "object_type": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "object_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          }
+                        },
+                        "required": [
+                          "module_code",
+                          "object_type",
+                          "object_id"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "row_version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "crm_account_profile_id",
+                  "master_customer_or_partner_id",
+                  "account_status",
+                  "relationship_stage",
+                  "relationship_health",
+                  "risk_flag",
+                  "dormancy_flag",
+                  "account_owner_reference",
+                  "created_at",
+                  "updated_at",
+                  "row_version"
+                ]
+              },
+              "minItems": 0
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "next_cursor"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_07_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_07_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_07_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crm_account_profile_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "master_customer_or_partner_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "account_status": {
+              "type": "string",
+              "enum": [
+                "prospect",
+                "active",
+                "inactive",
+                "dormant",
+                "blocked_for_crm",
+                "churned",
+                "merged_reference",
+                "cancelled",
+                "superseded"
+              ]
+            },
+            "relationship_stage": {
+              "type": "string",
+              "enum": [
+                "unknown",
+                "prospecting",
+                "engaged",
+                "active_customer",
+                "growth",
+                "retention",
+                "at_risk",
+                "lost",
+                "reactivation"
+              ]
+            },
+            "relationship_health": {
+              "type": "string",
+              "enum": [
+                "strong",
+                "stable",
+                "watch",
+                "weak",
+                "critical"
+              ]
+            },
+            "risk_flag": {
+              "type": "boolean"
+            },
+            "dormancy_flag": {
+              "type": "boolean"
+            },
+            "account_owner_reference": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "module_code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "object_type": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "object_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "module_code",
+                    "object_type",
+                    "object_id"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "row_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "crm_account_profile_id",
+            "master_customer_or_partner_id",
+            "account_status",
+            "relationship_stage",
+            "relationship_health",
+            "risk_flag",
+            "dormancy_flag",
+            "account_owner_reference",
+            "created_at",
+            "updated_at",
+            "row_version"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_08_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_08_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "completion_note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "completion_note"
+      ]
+    },
+    "route_08_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crm_followup_plan_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "followup_status": {
+              "const": "completed"
+            },
+            "completed_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            }
+          },
+          "required": [
+            "crm_followup_plan_id",
+            "followup_status",
+            "completed_at"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_09_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_09_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lead_source_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_reference_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "master_customer_or_partner_reference_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crm_account_profile_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crm_contact_profile_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lead_name_or_summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "product_or_service_interest_or_null": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimated_need_date_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assigned_sales_owner_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "lead_source_type",
+        "source_reference_or_null",
+        "master_customer_or_partner_reference_or_null",
+        "crm_account_profile_id_or_null",
+        "crm_contact_profile_id_or_null",
+        "lead_name_or_summary",
+        "product_or_service_interest_or_null",
+        "estimated_need_date_or_null",
+        "assigned_sales_owner_or_null"
+      ]
+    },
+    "route_09_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lead_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "lead_status": {
+              "const": "new"
+            }
+          },
+          "required": [
+            "lead_id",
+            "lead_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_10_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_10_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "qualification_method": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "qualification_status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "qualified",
+            "disqualified",
+            "needs_nurture",
+            "returned_to_crm",
+            "cancelled",
+            "superseded"
+          ]
+        },
+        "need_summary_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget_signal_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authority_signal_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timing_signal_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fit_score_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disqualification_reason_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "qualification_method",
+        "qualification_status",
+        "need_summary_or_null",
+        "budget_signal_or_null",
+        "authority_signal_or_null",
+        "timing_signal_or_null",
+        "fit_score_or_null",
+        "disqualification_reason_or_null"
+      ]
+    },
+    "route_10_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lead_qualification_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "lead_status": {
+              "type": "string",
+              "enum": [
+                "new",
+                "assigned",
+                "contacted",
+                "qualification_pending",
+                "qualified",
+                "disqualified",
+                "converted_to_opportunity",
+                "nurturing",
+                "cancelled",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "lead_qualification_id",
+            "lead_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_11_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_11_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opportunity_name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "opportunity_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "estimated_amount": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+        },
+        "currency_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "probability_percent": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+        },
+        "product_or_service_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "expected_close_date_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sales_owner_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        }
+      },
+      "required": [
+        "opportunity_name",
+        "opportunity_type",
+        "estimated_amount",
+        "currency_code",
+        "probability_percent",
+        "product_or_service_scope",
+        "expected_close_date_or_null",
+        "sales_owner_reference"
+      ]
+    },
+    "route_11_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "opportunity_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "lead_status": {
+              "const": "converted_to_opportunity"
+            }
+          },
+          "required": [
+            "opportunity_id",
+            "lead_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_12_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_12_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage_to": {
+          "type": "string",
+          "enum": [
+            "prospecting",
+            "qualification",
+            "needs_analysis",
+            "proposal_preparation",
+            "quote_requested",
+            "quote_issued",
+            "negotiation",
+            "verbal_commit",
+            "closed_won",
+            "closed_lost",
+            "cancelled",
+            "superseded"
+          ]
+        },
+        "change_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "stage_to",
+        "change_reason"
+      ]
+    },
+    "route_12_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "opportunity_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "opportunity_stage": {
+              "type": "string",
+              "enum": [
+                "prospecting",
+                "qualification",
+                "needs_analysis",
+                "proposal_preparation",
+                "quote_requested",
+                "quote_issued",
+                "negotiation",
+                "verbal_commit",
+                "closed_won",
+                "closed_lost",
+                "cancelled",
+                "superseded"
+              ]
+            },
+            "opportunity_stage_history_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "opportunity_id",
+            "opportunity_stage",
+            "opportunity_stage_history_id"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_13_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_13_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lead_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "opportunity_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crm_account_profile_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activity_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "activity_channel": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "activity_status": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "in_progress",
+            "completed",
+            "cancelled",
+            "no_show",
+            "rescheduled",
+            "superseded"
+          ]
+        },
+        "scheduled_at_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completed_at_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activity_summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "outcome_summary_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "next_action_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sales_owner_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        }
+      },
+      "required": [
+        "lead_id_or_null",
+        "opportunity_id_or_null",
+        "crm_account_profile_id_or_null",
+        "activity_type",
+        "activity_channel",
+        "activity_status",
+        "scheduled_at_or_null",
+        "completed_at_or_null",
+        "activity_summary",
+        "outcome_summary_or_null",
+        "next_action_or_null",
+        "sales_owner_reference"
+      ]
+    },
+    "route_13_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sales_activity_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "sales_activity_id"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_14_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_14_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requested_product_or_service_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "requested_quantity_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity_uom_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_price_or_budget_signal_or_null": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "amount"
+                    },
+                    "amount": {
+                      "type": "string",
+                      "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+                    },
+                    "currency_code": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{3}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "amount",
+                    "currency_code"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "reference"
+                    },
+                    "reference": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "module_code": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "object_type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "object_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "module_code",
+                        "object_type",
+                        "object_id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "reference"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_delivery_date_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commercial_context_summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "requested_product_or_service_scope",
+        "requested_quantity_or_null",
+        "quantity_uom_or_null",
+        "requested_price_or_budget_signal_or_null",
+        "requested_delivery_date_or_null",
+        "commercial_context_summary"
+      ]
+    },
+    "route_14_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "quote_request_basis_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "quote_request_basis_id"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_15_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_15_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lead_status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "assigned",
+            "contacted",
+            "qualification_pending",
+            "qualified",
+            "disqualified",
+            "converted_to_opportunity",
+            "nurturing",
+            "cancelled",
+            "superseded"
+          ]
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": []
+    },
+    "route_15_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "lead_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "lead_number": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "lead_source_type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "lead_name_or_summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "lead_status": {
+                    "type": "string",
+                    "enum": [
+                      "new",
+                      "assigned",
+                      "contacted",
+                      "qualification_pending",
+                      "qualified",
+                      "disqualified",
+                      "converted_to_opportunity",
+                      "nurturing",
+                      "cancelled",
+                      "superseded"
+                    ]
+                  },
+                  "master_customer_or_partner_reference": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "crm_account_profile_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "assigned_sales_owner": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "module_code": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "object_type": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "object_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          }
+                        },
+                        "required": [
+                          "module_code",
+                          "object_type",
+                          "object_id"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "row_version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "lead_id",
+                  "lead_number",
+                  "lead_source_type",
+                  "lead_name_or_summary",
+                  "lead_status",
+                  "master_customer_or_partner_reference",
+                  "crm_account_profile_id",
+                  "assigned_sales_owner",
+                  "created_at",
+                  "updated_at",
+                  "row_version"
+                ]
+              },
+              "minItems": 0
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "next_cursor"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_16_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_16_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_16_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lead_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "lead_number": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "lead_source_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "lead_name_or_summary": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "lead_status": {
+              "type": "string",
+              "enum": [
+                "new",
+                "assigned",
+                "contacted",
+                "qualification_pending",
+                "qualified",
+                "disqualified",
+                "converted_to_opportunity",
+                "nurturing",
+                "cancelled",
+                "superseded"
+              ]
+            },
+            "master_customer_or_partner_reference": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "crm_account_profile_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "assigned_sales_owner": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "module_code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "object_type": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "object_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "module_code",
+                    "object_type",
+                    "object_id"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "row_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "lead_id",
+            "lead_number",
+            "lead_source_type",
+            "lead_name_or_summary",
+            "lead_status",
+            "master_customer_or_partner_reference",
+            "crm_account_profile_id",
+            "assigned_sales_owner",
+            "created_at",
+            "updated_at",
+            "row_version"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_17_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_17_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "opportunity_stage": {
+          "type": "string",
+          "enum": [
+            "prospecting",
+            "qualification",
+            "needs_analysis",
+            "proposal_preparation",
+            "quote_requested",
+            "quote_issued",
+            "negotiation",
+            "verbal_commit",
+            "closed_won",
+            "closed_lost",
+            "cancelled",
+            "superseded"
+          ]
+        },
+        "opportunity_status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "on_hold",
+            "won",
+            "lost",
+            "cancelled",
+            "superseded"
+          ]
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": []
+    },
+    "route_17_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "opportunity_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "opportunity_number": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "lead_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "opportunity_name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "opportunity_stage": {
+                    "type": "string",
+                    "enum": [
+                      "prospecting",
+                      "qualification",
+                      "needs_analysis",
+                      "proposal_preparation",
+                      "quote_requested",
+                      "quote_issued",
+                      "negotiation",
+                      "verbal_commit",
+                      "closed_won",
+                      "closed_lost",
+                      "cancelled",
+                      "superseded"
+                    ]
+                  },
+                  "opportunity_status": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "on_hold",
+                      "won",
+                      "lost",
+                      "cancelled",
+                      "superseded"
+                    ]
+                  },
+                  "estimated_amount": {
+                    "type": "string",
+                    "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+                  },
+                  "currency_code": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "probability_percent": {
+                    "type": "string",
+                    "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+                  },
+                  "expected_close_date": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sales_owner_reference": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "module_code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "object_type": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "object_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "module_code",
+                      "object_type",
+                      "object_id"
+                    ]
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "row_version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "opportunity_id",
+                  "opportunity_number",
+                  "lead_id",
+                  "opportunity_name",
+                  "opportunity_stage",
+                  "opportunity_status",
+                  "estimated_amount",
+                  "currency_code",
+                  "probability_percent",
+                  "expected_close_date",
+                  "sales_owner_reference",
+                  "created_at",
+                  "updated_at",
+                  "row_version"
+                ]
+              },
+              "minItems": 0
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "next_cursor"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_18_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_18_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_18_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "opportunity_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "opportunity_number": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "lead_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "opportunity_name": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "opportunity_stage": {
+              "type": "string",
+              "enum": [
+                "prospecting",
+                "qualification",
+                "needs_analysis",
+                "proposal_preparation",
+                "quote_requested",
+                "quote_issued",
+                "negotiation",
+                "verbal_commit",
+                "closed_won",
+                "closed_lost",
+                "cancelled",
+                "superseded"
+              ]
+            },
+            "opportunity_status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "on_hold",
+                "won",
+                "lost",
+                "cancelled",
+                "superseded"
+              ]
+            },
+            "estimated_amount": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+            },
+            "currency_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "probability_percent": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+            },
+            "expected_close_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sales_owner_reference": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "row_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "opportunity_id",
+            "opportunity_number",
+            "lead_id",
+            "opportunity_name",
+            "opportunity_stage",
+            "opportunity_status",
+            "estimated_amount",
+            "currency_code",
+            "probability_percent",
+            "expected_close_date",
+            "sales_owner_reference",
+            "created_at",
+            "updated_at",
+            "row_version"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_19_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_19_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customer_or_prospect_reference": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "crm_account_profile_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "opportunity_id_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "commercial_terms_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "item_id_or_service_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "quoted_quantity": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+              },
+              "quantity_uom": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "base_price_condition_reference_or_null": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "module_code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "object_type": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "object_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "module_code",
+                      "object_type",
+                      "object_id"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "applied_discount_reference_set_or_null": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "module_code": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "object_type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "object_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "module_code",
+                        "object_type",
+                        "object_id"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "applied_promotion_reference_set_or_null": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "module_code": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "object_type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "object_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "module_code",
+                        "object_type",
+                        "object_id"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "requested_delivery_date_or_null": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fulfillment_note_or_null": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "item_id_or_service_id",
+              "quoted_quantity",
+              "quantity_uom",
+              "base_price_condition_reference_or_null",
+              "applied_discount_reference_set_or_null",
+              "applied_promotion_reference_set_or_null",
+              "requested_delivery_date_or_null",
+              "fulfillment_note_or_null"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "customer_or_prospect_reference",
+        "crm_account_profile_id_or_null",
+        "opportunity_id_or_null",
+        "currency_code",
+        "valid_from",
+        "valid_until",
+        "commercial_terms_reference",
+        "lines"
+      ]
+    },
+    "route_19_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sales_quote_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "quote_number": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "quote_status": {
+              "const": "draft"
+            },
+            "latest_revision_no": {
+              "const": 1
+            }
+          },
+          "required": [
+            "sales_quote_id",
+            "quote_number",
+            "quote_status",
+            "latest_revision_no"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_20_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "revision_no": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "revision_no"
+      ]
+    },
+    "route_20_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "review_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "review_reason"
+      ]
+    },
+    "route_20_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "revision_status": {
+              "const": "review_pending"
+            },
+            "approval_request_reference": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "module_code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "object_type": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "object_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "module_code",
+                    "object_type",
+                    "object_id"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "revision_status",
+            "approval_request_reference"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_21_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "revision_no": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "revision_no"
+      ]
+    },
+    "route_21_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_21_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "quote_status": {
+              "const": "issued"
+            },
+            "issued_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            }
+          },
+          "required": [
+            "quote_status",
+            "issued_at"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_22_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_22_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision_no": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "acceptance_result": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        "acceptance_channel": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "acceptance_reference_no": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "acceptance_note_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accepted_by_party_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        },
+        "evidence_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        }
+      },
+      "required": [
+        "revision_no",
+        "acceptance_result",
+        "acceptance_channel",
+        "acceptance_reference_no",
+        "acceptance_note_or_null",
+        "accepted_by_party_reference",
+        "evidence_reference"
+      ]
+    },
+    "route_22_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sales_quote_acceptance_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "quote_status": {
+              "type": "string",
+              "enum": [
+                "accepted_by_customer",
+                "rejected_by_customer"
+              ]
+            }
+          },
+          "required": [
+            "sales_quote_acceptance_id",
+            "quote_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_23_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_23_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accepted_revision_no": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "accepted_revision_no"
+      ]
+    },
+    "route_23_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "authorized_order_basis_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "authorized_order_basis_id"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_24_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_24_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "quote_status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "pricing_review",
+            "approval_pending",
+            "approved",
+            "issued",
+            "revised",
+            "accepted_by_customer",
+            "rejected_by_customer",
+            "expired",
+            "converted_to_order",
+            "cancelled",
+            "superseded"
+          ]
+        },
+        "customer_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": []
+    },
+    "route_24_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "sales_quote_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "quote_number": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "customer_or_prospect_reference": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "quote_status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "pricing_review",
+                      "approval_pending",
+                      "approved",
+                      "issued",
+                      "revised",
+                      "accepted_by_customer",
+                      "rejected_by_customer",
+                      "expired",
+                      "converted_to_order",
+                      "cancelled",
+                      "superseded"
+                    ]
+                  },
+                  "quote_date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "valid_from": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "valid_until": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "currency_code": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "latest_revision_no": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "accepted_revision_no": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "row_version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "sales_quote_id",
+                  "quote_number",
+                  "customer_or_prospect_reference",
+                  "quote_status",
+                  "quote_date",
+                  "valid_from",
+                  "valid_until",
+                  "currency_code",
+                  "latest_revision_no",
+                  "accepted_revision_no",
+                  "created_at",
+                  "updated_at",
+                  "row_version"
+                ]
+              },
+              "minItems": 0
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "next_cursor"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_25_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_25_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_25_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sales_quote_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "quote_number": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "customer_or_prospect_reference": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "quote_status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "pricing_review",
+                "approval_pending",
+                "approved",
+                "issued",
+                "revised",
+                "accepted_by_customer",
+                "rejected_by_customer",
+                "expired",
+                "converted_to_order",
+                "cancelled",
+                "superseded"
+              ]
+            },
+            "quote_date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "valid_from": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "valid_until": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "currency_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "latest_revision_no": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "accepted_revision_no": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "row_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "sales_quote_id",
+            "quote_number",
+            "customer_or_prospect_reference",
+            "quote_status",
+            "quote_date",
+            "valid_from",
+            "valid_until",
+            "currency_code",
+            "latest_revision_no",
+            "accepted_revision_no",
+            "created_at",
+            "updated_at",
+            "row_version"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_26_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_26_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "accepted_basis"
+        },
+        "authorized_order_basis_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "package_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "payload_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "authorized_order_basis_id",
+        "package_version",
+        "payload_hash"
+      ]
+    },
+    "route_26_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sales_order_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "sales_order_number": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "order_status": {
+              "const": "accepted"
+            }
+          },
+          "required": [
+            "sales_order_id",
+            "sales_order_number",
+            "order_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_27_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_27_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fulfillment_policy_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        }
+      },
+      "required": [
+        "fulfillment_policy_reference"
+      ]
+    },
+    "route_27_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "release_event_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "released_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            }
+          },
+          "required": [
+            "release_event_id",
+            "released_at"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_28_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_28_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "hold_reason_code": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "hold_type",
+        "hold_reason_code"
+      ]
+    },
+    "route_28_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "om_order_hold_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "hold_status": {
+              "const": "active"
+            }
+          },
+          "required": [
+            "om_order_hold_id",
+            "hold_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_29_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "hold_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id",
+        "hold_id"
+      ]
+    },
+    "route_29_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "release_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "approval_reference_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "release_reason",
+        "approval_reference_or_null"
+      ]
+    },
+    "route_29_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "om_order_hold_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "hold_status": {
+              "const": "released"
+            },
+            "released_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            }
+          },
+          "required": [
+            "om_order_hold_id",
+            "hold_status",
+            "released_at"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_30_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_30_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cancellation_scope": {
+          "const": "remaining_open_only"
+        },
+        "cancellation_reason_code": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "cancellation_note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "cancellation_scope",
+        "cancellation_reason_code",
+        "cancellation_note"
+      ]
+    },
+    "route_30_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "om_order_cancellation_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "validation_pending",
+                "accepted",
+                "allocation_requested",
+                "partially_allocated",
+                "allocated",
+                "fulfillment_requested",
+                "partially_fulfilled",
+                "fulfilled",
+                "partially_delivered",
+                "delivered",
+                "billing_requested",
+                "billed",
+                "closed",
+                "cancelled",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "om_order_cancellation_id",
+            "order_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_31_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_31_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "billing_trigger_type": {
+          "type": "string",
+          "enum": [
+            "order_acceptance",
+            "shipment",
+            "delivery",
+            "milestone",
+            "service_completion",
+            "subscription_period",
+            "manual_approved"
+          ]
+        },
+        "billing_trigger_reference_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "module_code": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "object_type": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "object_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "module_code",
+              "object_type",
+              "object_id"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "requested_invoice_date_or_null": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "billing_trigger_type",
+        "billing_trigger_reference_set",
+        "requested_invoice_date_or_null"
+      ]
+    },
+    "route_31_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "invoice_request_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "invoice_request_id"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_32_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_32_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "order_status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "validation_pending",
+            "accepted",
+            "allocation_requested",
+            "partially_allocated",
+            "allocated",
+            "fulfillment_requested",
+            "partially_fulfilled",
+            "fulfilled",
+            "partially_delivered",
+            "delivered",
+            "billing_requested",
+            "billed",
+            "closed",
+            "cancelled",
+            "superseded"
+          ]
+        },
+        "customer_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": []
+    },
+    "route_32_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "sales_order_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "sales_order_number": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "customer_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "order_status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "validation_pending",
+                      "accepted",
+                      "allocation_requested",
+                      "partially_allocated",
+                      "allocated",
+                      "fulfillment_requested",
+                      "partially_fulfilled",
+                      "fulfilled",
+                      "partially_delivered",
+                      "delivered",
+                      "billing_requested",
+                      "billed",
+                      "closed",
+                      "cancelled",
+                      "superseded"
+                    ]
+                  },
+                  "order_date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "currency_code": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "requested_delivery_date": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest_revision_no": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "row_version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "sales_order_id",
+                  "sales_order_number",
+                  "customer_id",
+                  "order_status",
+                  "order_date",
+                  "currency_code",
+                  "requested_delivery_date",
+                  "latest_revision_no",
+                  "created_at",
+                  "updated_at",
+                  "row_version"
+                ]
+              },
+              "minItems": 0
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "next_cursor"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_33_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_33_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_33_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sales_order_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "sales_order_number": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "customer_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "validation_pending",
+                "accepted",
+                "allocation_requested",
+                "partially_allocated",
+                "allocated",
+                "fulfillment_requested",
+                "partially_fulfilled",
+                "fulfilled",
+                "partially_delivered",
+                "delivered",
+                "billing_requested",
+                "billed",
+                "closed",
+                "cancelled",
+                "superseded"
+              ]
+            },
+            "order_date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "currency_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "requested_delivery_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "latest_revision_no": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "row_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "sales_order_id",
+            "sales_order_number",
+            "customer_id",
+            "order_status",
+            "order_date",
+            "currency_code",
+            "requested_delivery_date",
+            "latest_revision_no",
+            "created_at",
+            "updated_at",
+            "row_version"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_34_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_34_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "package_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "payload_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "invoice_request_id",
+        "package_version",
+        "payload_hash"
+      ]
+    },
+    "route_34_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "billing_billable_event_consumption_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "billing_billable_event_consumption_ids"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_35_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_35_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "billable_event_consumption_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "billing_policy_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        },
+        "payment_terms_reference_or_null": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bill_to_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        }
+      },
+      "required": [
+        "billable_event_consumption_ids",
+        "billing_policy_reference",
+        "payment_terms_reference_or_null",
+        "bill_to_reference"
+      ]
+    },
+    "route_35_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "customer_invoice_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "invoice_number": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "invoice_status": {
+              "const": "draft"
+            }
+          },
+          "required": [
+            "customer_invoice_id",
+            "invoice_number",
+            "invoice_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_36_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_36_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision_no": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "expected_revision_no"
+      ]
+    },
+    "route_36_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "invoice_status": {
+              "const": "issued"
+            },
+            "issued_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            }
+          },
+          "required": [
+            "invoice_status",
+            "issued_at"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_37_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_37_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_reason_code": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "requested_amount": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+        },
+        "source_evidence_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module_code": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "object_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "module_code",
+            "object_type",
+            "object_id"
+          ]
+        }
+      },
+      "required": [
+        "request_reason_code",
+        "requested_amount",
+        "source_evidence_reference"
+      ]
+    },
+    "route_37_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "billing_adjustment_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "adjustment_status": {
+              "type": "string",
+              "enum": [
+                "approval_pending",
+                "draft"
+              ]
+            }
+          },
+          "required": [
+            "billing_adjustment_id",
+            "adjustment_status"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_38_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_38_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision_no": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "expected_revision_no"
+      ]
+    },
+    "route_38_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "invoice_posting_basis_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "invoice_posting_basis_id"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_39_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_39_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "invoice_status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "validation_pending",
+            "issued",
+            "sent",
+            "partially_paid",
+            "paid",
+            "disputed",
+            "adjusted",
+            "cancelled",
+            "credited",
+            "closed",
+            "superseded"
+          ]
+        },
+        "customer_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": []
+    },
+    "route_39_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "customer_invoice_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "invoice_number": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "customer_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "invoice_status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "validation_pending",
+                      "issued",
+                      "sent",
+                      "partially_paid",
+                      "paid",
+                      "disputed",
+                      "adjusted",
+                      "cancelled",
+                      "credited",
+                      "closed",
+                      "superseded"
+                    ]
+                  },
+                  "invoice_date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "due_date": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "currency_code": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "subtotal_amount": {
+                    "type": "string",
+                    "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+                  },
+                  "tax_amount": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "total_amount": {
+                    "type": "string",
+                    "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+                  },
+                  "latest_revision_no": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "row_version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "customer_invoice_id",
+                  "invoice_number",
+                  "customer_id",
+                  "invoice_status",
+                  "invoice_date",
+                  "due_date",
+                  "currency_code",
+                  "subtotal_amount",
+                  "tax_amount",
+                  "total_amount",
+                  "latest_revision_no",
+                  "created_at",
+                  "updated_at",
+                  "row_version"
+                ]
+              },
+              "minItems": 0
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "next_cursor"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "route_40_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "route_40_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "route_40_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "customer_invoice_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "invoice_number": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "customer_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "invoice_status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "validation_pending",
+                "issued",
+                "sent",
+                "partially_paid",
+                "paid",
+                "disputed",
+                "adjusted",
+                "cancelled",
+                "credited",
+                "closed",
+                "superseded"
+              ]
+            },
+            "invoice_date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "due_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "currency_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "subtotal_amount": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+            },
+            "tax_amount": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "total_amount": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+            },
+            "latest_revision_no": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "row_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "customer_invoice_id",
+            "invoice_number",
+            "customer_id",
+            "invoice_status",
+            "invoice_date",
+            "due_date",
+            "currency_code",
+            "subtotal_amount",
+            "tax_amount",
+            "total_amount",
+            "latest_revision_no",
+            "created_at",
+            "updated_at",
+            "row_version"
+          ]
+        },
+        "aggregate_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "data",
+        "aggregate_version",
+        "request_id"
+      ]
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "INVALID_SCHEMA",
+                "AUTH_REQUIRED",
+                "FORBIDDEN",
+                "NOT_FOUND",
+                "VERSION_CONFLICT",
+                "IDEMPOTENCY_CONFLICT",
+                "INVALID_STATE",
+                "DUPLICATE_SOURCE",
+                "REFERENCE_INVALID",
+                "BUSINESS_RULE_VIOLATION",
+                "APPROVAL_REQUIRED",
+                "DEPENDENCY_UNAVAILABLE"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "field_errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "field",
+                  "code"
+                ]
+              },
+              "minItems": 0
+            },
+            "request_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "field_errors",
+            "request_id"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "if_match": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,15}$"
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module_code": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "object_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "module_code",
+        "object_type",
+        "object_id"
+      ]
+    },
+    "actor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "actor_type": {
+              "const": "HUMAN"
+            },
+            "login_account_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "actor_type",
+            "login_account_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "actor_type": {
+              "const": "SERVICE"
+            },
+            "service_identity_id": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "requested_by_login_account_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "actor_type",
+            "service_identity_id",
+            "requested_by_login_account_id"
+          ]
+        }
+      ]
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+    },
+    "tagged_value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "amount"
+            },
+            "amount": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,37}|(?:0|[1-9][0-9]{0,37})\\.[0-9]{0,11}[1-9])$"
+            },
+            "currency_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            }
+          },
+          "required": [
+            "kind",
+            "amount",
+            "currency_code"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "reference"
+            },
+            "reference": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "module_code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "module_code",
+                "object_type",
+                "object_id"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "reference"
+          ]
+        }
+      ]
+    }
+  }
+}
