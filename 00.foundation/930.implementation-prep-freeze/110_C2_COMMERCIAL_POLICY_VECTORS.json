@@ -1,0 +1,22 @@
+{
+  "status": "selected synthetic design vectors, not production tax configuration",
+  "line_exclusive": [
+    {"quantity":"3","unit_price":"125","discount":{"kind":"percentage","value":"10"},"rate_percent":"10","scale":0,"mode":"FLOOR","expect":{"net":"337","tax":"33","total":"370"}},
+    {"quantity":"3","unit_price":"125","discount":{"kind":"percentage","value":"10"},"rate_percent":"10","scale":0,"mode":"HALF_UP","expect":{"net":"338","tax":"34","total":"372"}},
+    {"quantity":"1.25","unit_price":"19.99","discount":{"kind":"fixed","value":"0.5"},"rate_percent":"8","scale":2,"mode":"HALF_UP","expect":{"net":"24.49","tax":"1.96","total":"26.45"}},
+    {"quantity":"1","unit_price":"99.01","discount":{"kind":"fixed","value":"0"},"rate_percent":"0","scale":2,"mode":"CEIL","expect":{"net":"99.01","tax":"0","total":"99.01"}},
+    {"quantity":"1","unit_price":"1.01","discount":{"kind":"fixed","value":"0"},"rate_percent":"10","scale":0,"mode":"CEIL","expect":{"net":"2","tax":"1","total":"3"}}
+  ],
+  "required_negative_cases": [
+    "missing price/tax/rounding policy => DEPENDENCY_UNAVAILABLE; no committed invoice or order",
+    "expired/mismatched price or customer/UOM reference => REFERENCE_INVALID",
+    "discount exceeds gross or probability > 100 or quantity <= 0 => BUSINESS_RULE_VIOLATION",
+    "same company/direct evidence with a different idempotency key => DUPLICATE_SOURCE; no second order",
+    "same idempotency key with changed hash => IDEMPOTENCY_CONFLICT",
+    "approval belongs to another revision or snapshot hash => APPROVAL_REQUIRED",
+    "invoice total not exactly representable in numeric(18,2) => BUSINESS_RULE_VIOLATION",
+    "grouped/inclusive tax requested without approved owner evaluator => DEPENDENCY_UNAVAILABLE",
+    "another company target or CRM confidential field => deny without disclosure",
+    "concurrent numbering same company/type/year => distinct increasing numbers; replay same command returns same number"
+  ]
+}
